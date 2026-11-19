@@ -194,7 +194,7 @@ func (s *Scheduler) testWorkers(
 			return 0, startByte, err
 		}
 
-		testRange := ranges[0]
+		testRange := ranges[1]
 
 		startTime := time.Now()
 
