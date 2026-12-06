@@ -44,7 +44,11 @@ func (d *download) Write(chunk scheduler.Chunk) error {
 		chunk.Offset,
 	)
 
-	return fmt.Errorf("debug:Write: %v", err)
+	if err != nil {
+		return fmt.Errorf("debug:Write: %v", err)
+	}
+
+	return nil
 }
 
 func (d *download) Close() error {
