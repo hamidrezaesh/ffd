@@ -43,7 +43,7 @@ func downloadUrl(req engine.Request, cfg config.Config) error {
 	if downloadProxyServerString != "" {
 		proxyServer, err = url.Parse(downloadProxyServerString)
 		if err != nil {
-			fmt.Printf("\r\033[KDownload failed: %v\n", err)
+			fmt.Printf("\r\033[K[debug:proxy]Download failed: %v\n", err)
 			return err
 		}
 	}
@@ -68,7 +68,7 @@ func downloadUrl(req engine.Request, cfg config.Config) error {
 		minFileSizeToTest,
 	)
 	if err != nil {
-		fmt.Printf("\r\033[KDownload failed: %v\n", err)
+		fmt.Printf("\r\033[K[debug:engine]Download failed: %v\n", err)
 		return err
 	}
 
@@ -110,7 +110,7 @@ func downloadUrl(req engine.Request, cfg config.Config) error {
 
 		case err := <-result.Done:
 			if err != nil {
-				fmt.Printf("\n\033[KDownload failed: %v\n", err)
+				fmt.Printf("\n\033[[debug:here]KDownload failed: %v\n", err)
 				return err
 			}
 

@@ -78,13 +78,13 @@ func Download(
 				downloadState = loadedState
 				resumeExisting = true
 			} else if !os.IsNotExist(fileErr) {
-				return nil, fileErr
+				return nil, fmt.Errorf("fileError: %v", fileErr)
 			} else {
 				// The state exists, but its temporary file does not.
 				_ = os.Remove(statePath)
 			}
 		} else if !os.IsNotExist(err) {
-			return nil, err
+			return nil, fmt.Errorf("hereidontknow: %v", err)
 		}
 	}
 
@@ -100,13 +100,13 @@ func Download(
 		// Fetch current metadata before resuming.
 		resp, err = client.Head(req.URL)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("client in resume:%v", err)
 		}
 
 		md, err = metadata.FetchMetadata(req.URL, resp)
 		_ = resp.Body.Close()
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("error in md: %v", err)
 		}
 
 		saved := downloadState.Data()
@@ -133,7 +133,7 @@ func Download(
 				},
 			)
 			if err != nil {
-				return nil, err
+				return nil, fmt.Errorf("idontknow2: %v", err)
 			}
 			defer resp.Body.Close()
 		}
@@ -148,7 +148,7 @@ func Download(
 			},
 		)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("idk3: %v", err)
 		}
 		defer resp.Body.Close()
 	}
@@ -165,7 +165,7 @@ func Download(
 	}
 
 	if err := tools.Filename(filename); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("filename tool: %v", err)
 	}
 
 	// Only choose a new unique name for a fresh download.
@@ -197,13 +197,13 @@ func Download(
 			Chunks:    []state.ChunkState{},
 		})
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("resume error 2 here: %v", err)
 		}
 	}
 
 	download, err := newDownload(fileInfo)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("New Download Error: %v", err)
 	}
 
 	// Save the initial bytes and their resume position.
@@ -211,7 +211,7 @@ func Download(
 		for _, chunk := range initialChunks {
 			if err := download.Write(chunk); err != nil {
 				_ = download.Close()
-				return nil, err
+				return nil, fmt.Errorf("reusume exiting: %v", err)
 			}
 		}
 
@@ -227,7 +227,7 @@ func Download(
 
 			if err := downloadState.Save(); err != nil {
 				_ = download.Close()
-				return nil, err
+				return nil, fmt.Errorf("save error:%v", err)
 			}
 		}
 	}
