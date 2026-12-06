@@ -25,7 +25,7 @@ func Allocate(f *os.File, offset int64, size int64) error {
 		Length:  size,
 	}
 
-	_, err := unix.FcntlFstore(
+	err := unix.FcntlFstore(
 		f.Fd(),
 		unix.F_PREALLOCATE,
 		&store,
