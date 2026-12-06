@@ -10,7 +10,7 @@ package engine
 
 import (
 	"os"
-
+	"fmt"
 	"github.com/hamidrezaesh/ffd/internal/disk"
 	"github.com/hamidrezaesh/ffd/internal/scheduler"
 )
@@ -36,7 +36,7 @@ func (d *download) Write(chunk scheduler.Chunk) error {
 		chunk.Offset,
 		int64(len(chunk.Bytes)),
 	); err != nil {
-		return err
+		return fmt.Errorf("[debug:allocate]:%v", err)
 	}
 
 	_, err := d.file.WriteAt(
@@ -44,7 +44,7 @@ func (d *download) Write(chunk scheduler.Chunk) error {
 		chunk.Offset,
 	)
 
-	return err
+	return fmt.Errorf("debug:Write: %v", err)
 }
 
 func (d *download) Close() error {
