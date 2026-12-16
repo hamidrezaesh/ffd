@@ -6,6 +6,33 @@ All notable changes to FFD are documented in this file.
 
 *Nothing Yet*
 
+## v0.4.5
+
+### Added
+- Added support for custom headers, cookies, workers, chunks, protocols, and retries to the proxy command.
+- Added ETag validation for downloads.
+- Added `minFileSizeToTest` to skip protocol and worker tests for files that can be downloaded within 10 seconds.
+
+### Improved
+- Improved download speed by fetching HEAD information and downloading bytes concurrently.
+- Added URL normalization.
+- Increased client timeout to prevent premature errors.
+- Updated the config User-Agent version automatically when FFD is upgraded.
+- Switched configuration format from TOML to JSON to reduce build size.
+- Improved error handling in the POSIX download engine.
+- Improved `testEnd` protocol test readability.
+- Moved `HashUrl` from the engine package to tools.
+- Separated macOS and Linux download implementations.
+- Changed macOS allocation to allocate the entire file at once.
+
+### Fixed
+- Fixed CI build by using `git archive` instead of commit references.
+- Fixed protocol range indexing to prevent invalid `{0, 0}` ranges.
+- Fixed worker test range indexing.
+- Fixed missing imports and variable references in macOS disk allocation.
+- Fixed macOS file allocation types and size handling.
+- Updated function arguments following protocol range changes.
+
 ## v0.4.0
 
 ### Changed
