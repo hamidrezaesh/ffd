@@ -21,7 +21,7 @@ func newDownload(fileInfo disk.FileInfo) (*download, error) {
 	}
 
 	// Preallocate the entire file once.
-	if err := disk.Allocate(file, 0, fileInfo.Size); err != nil {
+	if err := disk.Allocate(file, 0, fileInfo.TotalSize); err != nil {
 		file.Close()
 		return nil, err
 	}
