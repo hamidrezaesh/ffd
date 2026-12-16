@@ -39,7 +39,7 @@ jobs:
         run: go build -o ffd${{ runner.os == 'Windows' && '.exe' || '' }}
 
       - name: Download test file
-        run: ./ffd${{ runner.os == 'Windows' && '.exe' || '' }} https://testfile.to/dl/10mb -o 100mb
+        run: ./ffd${{ runner.os == 'Windows' && '.exe' || '' }} https://testfile.to/dl/100mb -o 100mb
 
       - name: Check downloaded files
         shell: bash
