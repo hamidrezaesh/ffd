@@ -18,7 +18,7 @@ func Allocate(f *os.File, offset int64, size int64) error {
 		return fmt.Errorf("invalid allocation size: %d", size)
 	}
 
-	posmode := uint32(unix.F_VOLPOSMODE)
+	posmode := int32(unix.F_VOLPOSMODE)
 
 	if offset == 0 {
 		posmode = unix.F_PEOFPOSMODE
