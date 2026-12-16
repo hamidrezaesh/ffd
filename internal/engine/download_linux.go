@@ -1,4 +1,4 @@
-//go:build linux || darwin
+//go:build linux
 
 /*
 POSIX systems support allocating arbitrary ranges of a file.
@@ -9,8 +9,9 @@ as its data arrives and write it directly at its correct offset.
 package engine
 
 import (
-	"os"
 	"fmt"
+	"os"
+
 	"github.com/hamidrezaesh/ffd/internal/disk"
 	"github.com/hamidrezaesh/ffd/internal/scheduler"
 )

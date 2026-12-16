@@ -10,35 +10,21 @@ import (
 )
 
 func Allocate(f *os.File, offset int64, size int64) error {
-	if offset < 0 {
-		return fmt.Errorf("invalid allocation offset: %d", offset)
+	if offset != 0 {
+		return fmt.Errorf("macOS preallocation requires offset 0, got %d", offset)
 	}
 
 	if size <= 0 {
 		return fmt.Errorf("invalid allocation size: %d", size)
 	}
 
-	posmode := int32(unix.F_VOLPOSMODE)
-
-	if offset == 0 {
-		posmode = unix.F_PEOFPOSMODE
-	}
-
 	store := unix.Fstore_t{
 		Flags:      unix.F_ALLOCATEALL,
-		Posmode:    posmode,
-		Offset:     offset,
+		Posmode:    unix.F_PEOFPOSMODE,
+		Offset:     0,
 		Length:     size,
 		Bytesalloc: 0,
 	}
-
-	fmt.Printf(
-		"F_PREALLOCATE input: flags=%d posmode=%d offset=%d length=%d\n",
-		store.Flags,
-		store.Posmode,
-		store.Offset,
-		store.Length,
-	)
 
 	err := unix.FcntlFstore(
 		f.Fd(),
@@ -46,19 +32,10 @@ func Allocate(f *os.File, offset int64, size int64) error {
 		&store,
 	)
 
-	fmt.Printf(
-		"F_PREALLOCATE output: bytesalloc=%d\n",
-		store.Bytesalloc,
-	)
-
 	if err != nil {
 		return fmt.Errorf(
-			"macOS preallocation failed: flags=%d posmode=%d offset=%d size=%d bytesalloc=%d: %w",
-			store.Flags,
-			store.Posmode,
-			store.Offset,
-			store.Length,
-			store.Bytesalloc,
+			"macOS preallocation failed: size=%d: %w",
+			size,
 			err,
 		)
 	}
