@@ -10,8 +10,8 @@ import (
 )
 
 func Allocate(f *os.File, offset int64, size int64) error {
-	if offset < 0 {
-		return fmt.Errorf("invalid allocation offset: %d", offset)
+	if offset <= 0 {
+		return fmt.Errorf("invalid volume offset: %d", offset)
 	}
 
 	if size <= 0 {
@@ -20,7 +20,7 @@ func Allocate(f *os.File, offset int64, size int64) error {
 
 	store := unix.Fstore_t{
 		Flags:   unix.F_ALLOCATEALL,
-		Posmode: unix.F_PEOFPOSMODE,
+		Posmode: unix.F_VOLPOSMODE,
 		Offset:  offset,
 		Length:  size,
 	}
@@ -32,8 +32,12 @@ func Allocate(f *os.File, offset int64, size int64) error {
 	)
 
 	if err != nil {
-		return fmt.Errorf("macOS preallocation failed: offset=%d size=%d: %w",
-			offset, size, err)
+		return fmt.Errorf(
+			"macOS preallocation failed: offset=%d size=%d: %w",
+			offset,
+			size,
+			err,
+		)
 	}
 
 	return nil
