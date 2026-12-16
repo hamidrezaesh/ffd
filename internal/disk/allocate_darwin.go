@@ -5,6 +5,7 @@ package disk
 import (
 	"fmt"
 	"os"
+	"unix"
 )
 
 func Allocate(f *os.File, offset int64, size int64) error {
