@@ -78,7 +78,7 @@ func Download(
 				downloadState = loadedState
 				resumeExisting = true
 			} else if !os.IsNotExist(fileErr) {
-				return nil, fmt.Errorf("fileError: %v", fileErr)
+				return nil, fmt.Errorf("failed to access temporary file: %w", fileErr)
 			} else {
 				// The state exists, but its temporary file does not.
 				_ = os.Remove(statePath)
@@ -100,13 +100,13 @@ func Download(
 		// Fetch current metadata before resuming.
 		resp, err = client.Head(req.URL)
 		if err != nil {
-			return nil, fmt.Errorf("client error while resuming:%v", err)
+			return nil, fmt.Errorf("failed to fetch headers while resuming: %w", err)
 		}
 
 		md, err = metadata.FetchMetadata(req.URL, resp)
 		_ = resp.Body.Close()
 		if err != nil {
-			return nil, fmt.Errorf("error while fetching metadata: %v", err)
+			return nil, fmt.Errorf("failed to fetch file metadata: %w", err)
 		}
 
 		saved := downloadState.Data()
@@ -211,7 +211,7 @@ func Download(
 		for _, chunk := range initialChunks {
 			if err := download.Write(chunk); err != nil {
 				_ = download.Close()
-				return nil, fmt.Errorf("reusume exiting: %v", err)
+				return nil, fmt.Errorf("failed to write initial data: %w", err)
 			}
 		}
 
@@ -227,7 +227,7 @@ func Download(
 
 			if err := downloadState.Save(); err != nil {
 				_ = download.Close()
-				return nil, fmt.Errorf("save error:%v", err)
+				return nil, fmt.Errorf("failed to save download state: %w", err)
 			}
 		}
 	}
