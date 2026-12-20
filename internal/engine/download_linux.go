@@ -9,7 +9,6 @@ as its data arrives and write it directly at its correct offset.
 package engine
 
 import (
-	"fmt"
 	"os"
 
 	"github.com/hamidrezaesh/ffd/internal/disk"
@@ -37,7 +36,7 @@ func (d *download) Write(chunk scheduler.Chunk) error {
 		chunk.Offset,
 		int64(len(chunk.Bytes)),
 	); err != nil {
-		return fmt.Errorf("[debug:allocate]:%v", err)
+		return err
 	}
 
 	_, err := d.file.WriteAt(
@@ -46,7 +45,7 @@ func (d *download) Write(chunk scheduler.Chunk) error {
 	)
 
 	if err != nil {
-		return fmt.Errorf("debug:Write: %v", err)
+		return err
 	}
 
 	return nil

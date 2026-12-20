@@ -84,7 +84,7 @@ func Download(
 				_ = os.Remove(statePath)
 			}
 		} else if !os.IsNotExist(err) {
-			return nil, fmt.Errorf("hereidontknow: %v", err)
+			return nil, err
 		}
 	}
 
@@ -100,13 +100,13 @@ func Download(
 		// Fetch current metadata before resuming.
 		resp, err = client.Head(req.URL)
 		if err != nil {
-			return nil, fmt.Errorf("client in resume:%v", err)
+			return nil, fmt.Errorf("client error while resuming:%v", err)
 		}
 
 		md, err = metadata.FetchMetadata(req.URL, resp)
 		_ = resp.Body.Close()
 		if err != nil {
-			return nil, fmt.Errorf("error in md: %v", err)
+			return nil, fmt.Errorf("error while fetching metadata: %v", err)
 		}
 
 		saved := downloadState.Data()
@@ -133,7 +133,7 @@ func Download(
 				},
 			)
 			if err != nil {
-				return nil, fmt.Errorf("idontknow2: %v", err)
+				return nil, err
 			}
 			defer resp.Body.Close()
 		}
@@ -148,7 +148,7 @@ func Download(
 			},
 		)
 		if err != nil {
-			return nil, fmt.Errorf("idk3: %v", err)
+			return nil, err
 		}
 		defer resp.Body.Close()
 	}
@@ -165,7 +165,7 @@ func Download(
 	}
 
 	if err := tools.Filename(filename); err != nil {
-		return nil, fmt.Errorf("filename tool: %v", err)
+		return nil, err
 	}
 
 	// Only choose a new unique name for a fresh download.
@@ -197,13 +197,13 @@ func Download(
 			Chunks:    []state.ChunkState{},
 		})
 		if err != nil {
-			return nil, fmt.Errorf("resume error 2 here: %v", err)
+			return nil, fmt.Errorf("error while resuming: %v", err)
 		}
 	}
 
 	download, err := newDownload(fileInfo)
 	if err != nil {
-		return nil, fmt.Errorf("New Download Error: %v", err)
+		return nil, fmt.Errorf("new Download Error: %v", err)
 	}
 
 	// Save the initial bytes and their resume position.
