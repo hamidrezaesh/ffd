@@ -6,7 +6,7 @@
 
 **Fast File Downloader**
 
-[v0.4.5](https://github.com/hamidrezaesh/ffd/releases)|
+[v0.4.51](https://github.com/hamidrezaesh/ffd/releases)|
 [Website](https://ffd-cli.pages.dev)|
 [Issue](https://github.com/hamidrezaesh/ffd/issues)
 
