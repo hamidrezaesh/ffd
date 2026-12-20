@@ -6,6 +6,14 @@ All notable changes to FFD are documented in this file.
 
 *Nothing Yet*
 
+## v0.4.51
+
+### Improved
+- Fixed typos and clarified error messages in the download engine.
+
+### Fixed
+- Removed debug error messages.
+
 ## v0.4.5
 
 ### Added
